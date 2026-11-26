@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<h2>Successful Orders</h2>
+<% if (orders.length === 0) { %><p>No orders yet.</p><% } %>
+<% orders.forEach(o => { %>
+<div class='item' style='width:auto;margin-bottom:14px'>
+  <b>Payment ID: <%= o.paymentId %></b> | <%= o.createdAt.toLocaleString() %>
+  <p>Customer: <%= o.customer %> | Address: <%= o.address %></p>
+  <ul><% o.items.forEach(i => { %><li><%= i.name %> x <%= i.qty %> = Rs. <%= i.price * i.qty %></li><% }) %></ul>
+  <b>Total paid: Rs. <%= o.total %></b>
+</div>
+<% }) %>
+</div>

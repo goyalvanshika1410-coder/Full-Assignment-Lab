@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+<h2><%= p._id ? 'Edit' : 'Add' %> Product</h2>
+<form method='POST' action='<%= action %>'>
+  <p><input name='name' placeholder='Name' value='<%= p.name || '' %>' required></p>
+  <p><input name='price' type='number' placeholder='Price' value='<%= p.price || '' %>' required></p>
+  <p><input name='image' placeholder='Image URL' value='<%= p.image || '' %>'></p>
+  <p><textarea name='description' placeholder='Description'><%= p.description || '' %></textarea></p>
+  <button>Save</button>
+</form>
+</div>

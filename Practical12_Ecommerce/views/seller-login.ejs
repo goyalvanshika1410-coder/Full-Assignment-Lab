@@ -1,0 +1,8 @@
+<%- include('partials/header') %>
+<h2>Seller Login</h2>
+<% if (error) { %><p class='err'><%= error %></p><% } %>
+<form method='POST' action='/seller/login'>
+  <p><input type='password' name='password' placeholder='Password' required></p>
+  <button>Login</button>
+</form>
+</div>

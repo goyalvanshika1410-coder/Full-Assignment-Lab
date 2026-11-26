@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>To-Do List</title>
+<style>
+  body{font-family:Arial;background:#eef2f7;display:flex;justify-content:center}
+  .app{background:#fff;width:420px;margin-top:40px;padding:20px;border-radius:8px}
+  .row{display:flex;gap:6px;margin-bottom:12px}
+  .row input{flex:1;padding:8px}
+  ul{padding:0}
+  li{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid #ddd;list-style:none}
+  li span{flex:1}
+  li.done span{text-decoration:line-through;color:#999}
+  button{cursor:pointer}
+</style>
+</head>
+<body>
+<div class='app'>
+  <h2>To-Do List</h2>
+  <div class='row'><input id='t' placeholder='Enter a task'><button onclick='add()'>Add</button></div>
+  <ul id='list'></ul>
+</div>
+<script>
+let tasks = [];
+
+function add(){
+  const i = document.getElementById('t');
+  if(!i.value.trim()) return;
+  tasks.push({text:i.value.trim(), done:false});
+  i.value = '';
+  render();
+}
+function del(i){ tasks.splice(i,1); render(); }
+function move(i,d){
+  const j = i + d;
+  if(j < 0 || j >= tasks.length) return;
+  [tasks[i], tasks[j]] = [tasks[j], tasks[i]];
+  render();
+}
+function toggle(i){ tasks[i].done = !tasks[i].done; render(); }
+
+function render(){
+  const ul = document.getElementById('list');
+  ul.innerHTML = '';
+  tasks.forEach((t,i) => {
+    const li = document.createElement('li');
+    if(t.done) li.className = 'done';
+    li.innerHTML = `<input type='checkbox' ${t.done ? 'checked' : ''} onchange='toggle(${i})'>
+      <span>${t.text}</span>
+      <button onclick='move(${i},-1)'>⬆</button>
+      <button onclick='move(${i},1)'>⬇</button>
+      <button onclick='del(${i})'>🗑</button>`;
+    ul.appendChild(li);
+  });
+}
+</script>
+</body>
+</html>

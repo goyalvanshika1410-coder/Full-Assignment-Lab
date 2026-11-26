@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+<h2>All Products</h2>
+<div class='grid'>
+  <% products.forEach(p => { %>
+  <div class='item'>
+    <img src='<%= p.image || 'https://picsum.photos/300/200' %>'>
+    <h3><%= p.name %></h3>
+    <p><%= p.description %></p>
+    <b>Rs. <%= p.price %></b>
+    <form method='POST' action='/cart/add/<%= p._id %>'><button>Add to Cart</button></form>
+  </div>
+  <% }) %>
+</div>
+</div>

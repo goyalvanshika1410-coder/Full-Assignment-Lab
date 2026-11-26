@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Random Jokes</title>
+<style>
+  body{font-family:Arial;background:#fff3e0;display:flex;justify-content:center;padding-top:60px}
+  .box{background:#fff;padding:30px;width:420px;text-align:center;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+  #punch{font-weight:bold;color:#e65100;min-height:24px}
+  button{padding:10px 20px;cursor:pointer;background:#e65100;color:#fff;border:0;border-radius:5px}
+</style>
+</head>
+<body>
+<div class='box'>
+  <h2>Random Joke</h2>
+  <p id='setup'></p>
+  <p id='punch'></p>
+  <button onclick='getJoke()'>New Joke</button>
+</div>
+<script>
+async function getJoke(){
+  const s = document.getElementById('setup');
+  const p = document.getElementById('punch');
+  s.textContent = 'Loading...';
+  p.textContent = '';
+  try{
+    const res = await fetch('https://official-joke-api.appspot.com/random_joke');
+    const j = await res.json();
+    s.textContent = j.setup;
+    p.textContent = j.punchline;
+  }catch(e){
+    s.textContent = 'Could not load a joke. Try again.';
+  }
+}
+getJoke();
+</script>
+</body>
+</html>

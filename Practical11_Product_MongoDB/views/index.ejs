@@ -1,0 +1,18 @@
+<h1>Products</h1>
+<a href='/products/new'>+ Add Product</a>
+<table border='1' cellpadding='8' style='border-collapse:collapse;margin-top:10px'>
+  <tr><th>ID</th><th>Name</th><th>Price</th><th>Actions</th></tr>
+  <% products.forEach(p => { %>
+  <tr>
+    <td><%= p._id %></td>
+    <td><a href='/products/<%= p._id %>'><%= p.name %></a></td>
+    <td>Rs. <%= p.price %></td>
+    <td>
+      <a href='/products/<%= p._id %>/edit'>Edit</a>
+      <form method='POST' action='/products/<%= p._id %>?_method=DELETE' style='display:inline'>
+        <button>Delete</button>
+      </form>
+    </td>
+  </tr>
+  <% }) %>
+</table>

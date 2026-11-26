@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<h2>Your Cart</h2>
+<% if (items.length === 0) { %>
+  <p>Your cart is empty.</p>
+<% } else { %>
+<table>
+  <tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr>
+  <% items.forEach(i => { %>
+  <tr>
+    <td><%= i.name %></td><td><%= i.price %></td><td><%= i.qty %></td><td><%= i.price * i.qty %></td>
+    <td><form method='POST' action='/cart/remove/<%= i.id %>'><button>Remove</button></form></td>
+  </tr>
+  <% }) %>
+</table>
+<h3>Total: Rs. <%= total %></h3>
+<a href='/checkout'><button>Proceed to Payment</button></a>
+<% } %>
+</div>

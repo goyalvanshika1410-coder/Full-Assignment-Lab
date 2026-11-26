@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<h2>Seller Master Panel</h2>
+<a href='/seller/new'><button>+ Add Product</button></a>
+<table style='margin-top:12px'>
+  <tr><th>Name</th><th>Price</th><th>Description</th><th>Action</th></tr>
+  <% products.forEach(p => { %>
+  <tr>
+    <td><%= p.name %></td><td><%= p.price %></td><td><%= p.description %></td>
+    <td><a href='/seller/edit/<%= p._id %>'>Edit</a></td>
+  </tr>
+  <% }) %>
+</table>
+</div>

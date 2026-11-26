@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<h2>Payment</h2>
+<p>Amount payable: <b>Rs. <%= total %></b></p>
+<% if (error) { %><p class='err'><%= error %></p><% } %>
+<form method='POST' action='/checkout'>
+  <p><input name='name' placeholder='Full name' required></p>
+  <p><textarea name='address' placeholder='Delivery address' required></textarea></p>
+  <p><input name='card' placeholder='Card number (16 digits)' required></p>
+  <p><input name='expiry' placeholder='MM/YY' required> <input name='cvv' placeholder='CVV' style='width:80px' required></p>
+  <button>Pay Now</button>
+</form>
+</div>

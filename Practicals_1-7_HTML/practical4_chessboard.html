@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head><title>Chessboard</title></head>
+<body>
+<script>
+const pieces = {
+  0: ['♜','♞','♝','♛','♚','♝','♞','♜'],
+  1: Array(8).fill('♟'),
+  6: Array(8).fill('♙'),
+  7: ['♖','♘','♗','♕','♔','♗','♘','♖']
+};
+
+Object.assign(document.body.style, {
+  display:'flex', justifyContent:'center', alignItems:'center',
+  height:'100vh', margin:'0', background:'#312e2b'
+});
+
+const board = document.createElement('div');
+Object.assign(board.style, {
+  display:'grid',
+  gridTemplateColumns:'repeat(8,70px)',
+  gridTemplateRows:'repeat(8,70px)',
+  border:'8px solid #5d4037'
+});
+
+for(let r = 0; r < 8; r++){
+  for(let c = 0; c < 8; c++){
+    const sq = document.createElement('div');
+    Object.assign(sq.style, {
+      background: (r + c) % 2 === 0 ? '#f0d9b5' : '#b58863',
+      display:'flex', justifyContent:'center', alignItems:'center',
+      fontSize:'48px', cursor:'pointer'
+    });
+    if(pieces[r]) sq.textContent = pieces[r][c];
+    sq.onmouseenter = () => { sq.style.outline = '3px solid #4caf50'; sq.style.outlineOffset = '-3px'; };
+    sq.onmouseleave = () => { sq.style.outline = 'none'; };
+    board.appendChild(sq);
+  }
+}
+document.body.appendChild(board);
+</script>
+</body>
+</html>
